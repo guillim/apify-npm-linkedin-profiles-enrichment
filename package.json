@@ -1,7 +1,15 @@
 {
 	"name": "n8n-nodes-linkedin-profile-enrichment",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "Extract LIVE LinkedIn profile data from LinkedIn URLs. This works with people urls and companies urls. Simply upload a list of LinkedIn URLs and Automate your LinkedIn enrichment process with fresh data. No Cookies required. Cheap, high-quality, live lead enrichment for LinkedIn profiles !",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/guillim/apify-npm-linkedin-profiles-enrichment.git"
+	},
+	"homepage": "https://github.com/guillim/apify-npm-linkedin-profiles-enrichment#readme",
+	"bugs": {
+		"url": "https://github.com/guillim/apify-npm-linkedin-profiles-enrichment/issues"
+	},
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n-nodes",
