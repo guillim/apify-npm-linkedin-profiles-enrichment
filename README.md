@@ -1,187 +1,100 @@
-# n8n Nodes - Apify Actor Template
+## n8n Community Node: LinkedIn Profile & Company Enrichment (Apify Actor)
 
-This template converts Apify Actors into n8n community nodes. The generation script reads your Actor's input schema and creates the node package structure, which you can then customize and publish.
-Simply provide an Actor ID, and the script generates a complete n8n community node package using your Actor's input schema—ready to customize and publish.
+This package is an n8n community node that runs the Apify Actor **“LinkedIn Profile Scraper for cheap lead enrichment ✅”** (Actor: `anchor/linkedin-profile-enrichment`).
 
-[Apify](https://apify.com) is a platform for building, deploying, and publishing web automation tools called Actors, while [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform that connects various services and APIs.
+Use it to enrich **LinkedIn person or company profile URLs** into structured JSON (headline, followers, experience, company details, etc.) without needing LinkedIn cookies.
 
----
+### What you get
 
-## Table of Contents
+- **n8n node name**: `Apify LinkedIn Profile Enrichment`
+- **Backed by Apify Actor**: `anchor/linkedin-profile-enrichment`
+- **Input**: a list of LinkedIn URLs (people and/or companies)
+- **Output**: structured JSON items (one per enriched profile/company)
 
-- [Setup](#setup)
-  - [Prerequisites](#️-prerequisites)
-  - [1. Generate Your Node](#1-generate-your-node)
-  - [2. Customize Your Node](#2-customize-your-node)
-    - [Actor schema constants](#actor-schema-constants)
-    - [Node icon](#node-icon)
-    - [Subtitle](#subtitle)
-    - [Node description](#node-description)
-    - [AI tool result filtering](#ai-tool-result-filtering)
-    - [Node discoverability](#node-discoverability)
-- [Development](#development)
-- [Getting help](#getting-help)
+### Requirements
 
-## Setup
+- **Self-hosted n8n** that supports installing community nodes
+- **An Apify account** + an Apify API token (or OAuth2 in n8n)
 
-### ⚙️ Prerequisites
+## Install
 
-- Node.js v23.11.1 or higher
-- A valid Apify Actor ID from the [Apify Store](https://apify.com/store)
+### Option A (recommended): n8n UI (Community nodes)
 
----
-
-### 1. Generate Your Node
-
-Install dependencies:
+1. In n8n, go to **Settings → Community nodes**
+2. Click **Install**
+3. Enter the npm package name:
 
 ```bash
-npm install
+n8n-nodes-linkedin-profile-enrichment
 ```
 
-Run the generation script:
+4. Restart n8n if prompted
+
+### Option B: npm install (advanced / custom deployments)
+
+Install into the same environment where n8n runs (typically your n8n container / host):
 
 ```bash
-npm run create-actor-app
+npm install n8n-nodes-linkedin-profile-enrichment
 ```
 
-When prompted, enter your Actor ID. Find this in your Actor's console URL, for example, if your Actor page is `https://console.apify.com/actors/aYG0l9s7dbB7j3gbS/input`, the Actor ID is `aYG0l9s7dbB7j3gbS`.
+Then restart n8n.
 
-The script fetches your Actor's metadata and input schema, generates node files with proper naming, converts Actor input fields into n8n node parameters, and creates all necessary boilerplate code.
+## Configure credentials (Apify)
 
-Test the generated node:
+This node supports two authentication methods:
 
-```bash
-npm run build
-npm run dev
-```
+- **API Key**: Create an Apify token in your Apify account and paste it into n8n credentials.
+- **OAuth2**: Use the Apify OAuth2 credential in n8n (if your n8n instance supports it).
 
----
+In n8n:
 
-### 2. Customize Your Node
+1. Create credentials:
+   - **Apify API** (API token), or
+   - **Apify OAuth2 API**
+2. In the node, set **Authentication** to the credential type you configured.
 
-After generation, your node files will be located in:
-```
-nodes/Apify<YourActorName>/
-```
+## Use in n8n (quick start)
 
-For example, if you converted the **Website Content Crawler** Actor, the folder will be:
-```
-nodes/ApifyWebsiteContentCrawler/
-```
+1. Add the node **Apify LinkedIn Profile Enrichment** to your workflow.
+2. In **🔎 Linkedin URLs : Person 🫂 or Company 🏛️**, add one or more items:
+   - **url**: LinkedIn profile or company URL
+   - (optional) include an **id** in your data source (CSV) to match results back to your database (the Actor supports passing through an external id).
+3. Execute the node.
 
-#### Customization
+### Example input
 
-The generated code includes five sections labeled with `SNIPPET` comments. Search for `SNIPPET` in your IDE to locate them quickly.
-
-##### Actor schema constants
-
-Location: `nodes/Apify{YourActorName}/Apify{YourActorName}.node.ts`
-
-The script generates these constants from your Actor's metadata:
-
-```typescript
-export const ACTOR_ID = 'aYG0l9s7dbB7j3gbS'
-export const CLASS_NAME = 'ApifyWebsiteContentCrawler'
-export const DISPLAY_NAME = 'Apify Website Content Crawler'
-export const DESCRIPTION = ''
-```
-
-> **Tip:** Change `DISPLAY_NAME` or `DESCRIPTION` to adjust how your node appears in the n8n interface.
-
----
-
-##### Node icon
-
-Location: `nodes/Apify{YourActorName}/Apify{YourActorName}.node.ts`
-
-The default configuration uses the Apify logo:
-
-```typescript
-icon: 'file:logo.svg'
-```
-
-Replace the SVG files in the node directory with your own branding.
-
----
-
-##### Subtitle
-
-Location: `nodes/Apify{YourActorName}/Apify{YourActorName}.node.ts`
-
-The subtitle appears beneath your node in n8n workflows:
-
-```typescript
-subtitle: 'Run Scraper',
-```
-
-![Actor Subtitle](./docs/actor-subtitle.png)
-
----
-
-##### Node description
-
-Location: `nodes/Apify{YourActorName}/Apify{YourActorName}.node.ts`
-
-This description appears in n8n's node browser:
-
-```typescript
-description: DESCRIPTION,
-```
-
-![Apify Node Description](./docs/node-description.png)
-
----
-
-##### AI tool result filtering
-
-Location: `nodes/Apify{YourActorName}/helpers/genericFunctions.ts`
-
-When your node runs in AI agent workflows, reduce token usage by filtering the returned data:
-
-```typescript
-if (isUsedAsAiTool(this.getNode().type)) {
-  results = results.map((item: any) => ({ markdown: item.markdown }));
-}
-```
-
-AI agents perform better with clean, focused data that takes up less context.
-
----
-
-#### Node discoverability
-
-The `Apify{YourActorName}.node.json` file controls where your node appears in n8n:
+Use either a person or company URL:
 
 ```json
 {
-  "categories": ["Data & Storage", "Marketing & Content"],
-  "alias": ["crawler", "scraper", "website", "content"]
+  "startUrls": [
+    { "url": "https://www.linkedin.com/in/williamhgates" },
+    { "url": "https://www.linkedin.com/company/tesla-motors" }
+  ]
 }
 ```
 
-Adjust `categories` to match your Actor's purpose and add relevant search keywords to `alias`.
+### Example output (shape)
 
-The template includes pre-configured authentication in the `credentials/` directory. Users running n8n locally provide their Apify API token. Users on n8n cloud can authenticate via OAuth2.
+The actor can return **person** and **company** results; fields differ depending on URL type. Expect keys like:
 
----
+- **Person**: `full_name`, `headline`, `country`, `city`, `follower_count`, `experiences`, `education`, …
+- **Company**: `name`, `industry`, `website`, `follower_count`, `company_size`, …
 
-## Development
+## Notes, limits, and troubleshooting
 
-Start n8n with your custom node:
+- **Pricing / limits are enforced by the Actor** and your Apify plan. For example, the free plan may cap how many URLs you can process per run.
+- **Runs are executed on Apify**; if a run fails, check the run logs in your Apify console for details.
+- If you see “No valid credentials found…”, make sure:
+  - You created the matching credential in n8n, and
+  - The node’s **Authentication** option matches the credential type you configured.
 
-```bash
-npm run dev
-```
+## Links
 
-This launches n8n at `http://localhost:5678` with hot reloading enabled. Changes to your node files automatically refresh.
+- Actor page: `https://apify.com/anchor/linkedin-profile-enrichment`
+- Apify ↔︎ n8n integration docs: `https://docs.apify.com/platform/integrations/n8n`
 
-## Getting help
+## License
 
-- [Apify API documentation](https://docs.apify.com)
-- [n8n Community Nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
-- [n8n community](https://community.n8n.io/)
-
----
-
-> **Before publishing:** Update placeholder values in [package.json](package.json) (AUTHOR_NAME, AUTHOR_EMAIL, PACKAGE_DESCRIPTION) with your information.
+MIT
