@@ -1,16 +1,17 @@
 {
-	"name": "n8n-nodes-apify-actor-template",
-	"version": "0.0.0",
-	"description": "PACKAGE_DESCRIPTION",
+	"name": "n8n-nodes-linkedin-profile-enrichment",
+	"version": "0.1.0",
+	"description": "Extract LIVE LinkedIn profile data from LinkedIn URLs. This works with people urls and companies urls. Simply upload a list of LinkedIn URLs and Automate your LinkedIn enrichment process with fresh data. No Cookies required. Cheap, high-quality, live lead enrichment for LinkedIn profiles !",
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n-nodes",
+		"linkedin",
 		"n8n"
 	],
 	"license": "MIT",
 	"author": {
-		"name": "AUTHOR_NAME",
-		"email": "AUTHOR_EMAIL"
+		"name": "guillim",
+		"email": "anchor_apify@outlook.com"
 	},
 	"engines": {
 		"node": ">=18.10"
@@ -36,7 +37,7 @@
 			"dist/credentials/ApifyOAuth2Api.credentials.js"
 		],
 		"nodes": [
-			"dist/nodes/ApifyActorTemplate/ApifyActorTemplate.node.js"
+			"dist/nodes/ApifyLinkedinProfileEnrichment/ApifyLinkedinProfileEnrichment.node.js"
 		]
 	},
 	"peerDependencies": {

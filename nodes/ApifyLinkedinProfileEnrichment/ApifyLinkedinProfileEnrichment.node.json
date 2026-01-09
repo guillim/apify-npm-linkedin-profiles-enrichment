@@ -1,14 +1,14 @@
 {
-	"node": "n8n-nodes-apify-actor-template",
+	"node": "n8n-nodes-linkedin-profile-enrichment",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": [
-		"Development",
 		"Marketing & Content",
 		"Sales",
 		"Analytics",
 		"Utility",
-		"Data & Storage"
+		"Social Media",
+		"Lead generation"
 	],
 	"resources": {
 		"credentialDocumentation": [
@@ -33,6 +33,10 @@
 		"web",
 		"dataset",
 		"search",
-		"data extraction"
+		"data extraction",
+		"linkedin",
+		"profile enrichment",
+		"linkedin enrichment",
+		"linkedin profile enrichment"		
 	]
 }

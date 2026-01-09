@@ -5,29 +5,29 @@ import {
 	INodeTypeDescription,
 	NodeConnectionType,
 } from 'n8n-workflow';
-import { properties } from './ApifyActorTemplate.properties';
+import { properties } from './ApifyLinkedinProfileEnrichment.properties';
 import { runActor } from './helpers/executeActor';
 
 // SNIPPET 1: Make sure the constants are correct
-export const ACTOR_ID = '$$ACTOR_ID' as string;
+export const ACTOR_ID = 'AgfKk0sQQxkpQJ1Dt' as string;
 
-export const PACKAGE_NAME = '$$PACKAGE_NAME' as string;
-export const CLASS_NAME = '$$CLASS_NAME' as string;
+export const PACKAGE_NAME = 'n8n-nodes-linkedin-profile-enrichment' as string;
+export const CLASS_NAME = 'ApifyLinkedinProfileEnrichment' as string;
 export const ClassNameCamel = CLASS_NAME.charAt(0).toLowerCase() + CLASS_NAME.slice(1); // make the first letter lowercase for name fields
 
-export const X_PLATFORM_HEADER_ID = '$$X_PLATFORM_HEADER_ID' as string;
-export const X_PLATFORM_APP_HEADER_ID = '$$X_PLATFORM_APP_HEADER_ID' as string;
+export const X_PLATFORM_HEADER_ID = 'n8n' as string;
+export const X_PLATFORM_APP_HEADER_ID = 'linkedin-profile-enrichment-app' as string;
 
-export const DISPLAY_NAME = '$$DISPLAY_NAME' as string;
-export const DESCRIPTION = '$$DESCRIPTION' as string;
+export const DISPLAY_NAME = 'Apify LinkedIn Profile Enrichment' as string;
+export const DESCRIPTION = 'Extract LIVE LinkedIn profile data from LinkedIn URLs. This works with people urls and companies urls. Simply upload a list of LinkedIn URLs and Automate your LinkedIn enrichment process with fresh data. No Cookies required. Cheap, high-quality, live lead enrichment for LinkedIn profiles !' as string;
 
-export class ApifyActorTemplate implements INodeType {
+export class ApifyLinkedinProfileEnrichment implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: DISPLAY_NAME,
 		name: ClassNameCamel,
 
 		// SNIPPET 2: Adjust the icon of your app
-		icon: 'file:logo.svg',
+		icon: 'file:logo.png',
 		group: ['transform'],
 		// Mismatched version and defaultVersion as a minor hack to hide "Custom API Call" resource
 		version: [1],
