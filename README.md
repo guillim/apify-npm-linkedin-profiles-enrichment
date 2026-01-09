@@ -1,99 +1,172 @@
-## n8n Community Node: LinkedIn Profile & Company Enrichment (Apify Actor)
+## n8n-nodes-linkedin-profile-enrichment
 
-This package is an n8n community node that runs the Apify Actor **“LinkedIn Profile Scraper for cheap lead enrichment ✅”** (Actor: `anchor/linkedin-profile-enrichment`).
+This is an n8n community node. It lets you run the Apify Actor **“LinkedIn Profile Scraper for cheap lead enrichment ✅”** (Actor: `anchor/linkedin-profile-enrichment`) in your n8n workflows.
 
-Use it to enrich **LinkedIn person or company profile URLs** into structured JSON (headline, followers, experience, company details, etc.) without needing LinkedIn cookies.
+It enriches **LinkedIn person and company URLs** into structured JSON (headline, followers, experience, company details, etc.) — without needing LinkedIn cookies.
 
-### What you get
+## Links
 
-- **n8n node name**: `Apify LinkedIn Profile Enrichment`
-- **Backed by Apify Actor**: `anchor/linkedin-profile-enrichment`
-- **Input**: a list of LinkedIn URLs (people and/or companies)
-- **Output**: structured JSON items (one per enriched profile/company)
+- Actor: [LinkedIn Profile Scraper for cheap lead enrichment ✅](https://apify.com/anchor/linkedin-profile-enrichment)
 
-### Requirements
 
-- **Self-hosted n8n** that supports installing community nodes
-- **An Apify account** + an Apify API token (or OAuth2 in n8n)
+- [Installation](#installation)
+- [Credentials](#credentials)
+- [Usage](#usage)
+- [Resources](#resources)
 
-## Install
+## Installation
 
-### Option A (recommended): n8n UI (Community nodes)
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
 
-1. In n8n, go to **Settings → Community nodes**
-2. Click **Install**
-3. Enter the npm package name:
+This package name in npm is:
 
 ```bash
 n8n-nodes-linkedin-profile-enrichment
 ```
 
-4. Restart n8n if prompted
+## Credentials
 
-### Option B: npm install (advanced / custom deployments)
+- **Apify API key** : paste your Apify API token from your Apify account settings.
 
-Install into the same environment where n8n runs (typically your n8n container / host):
 
-```bash
-npm install n8n-nodes-linkedin-profile-enrichment
-```
+If you don’t have an Apify account yet, create an account first by clicking [here](https://console.apify.com/sign-up?fpr=2ie3s), then create a token in your [Apify account settings](https://console.apify.com/settings/integrations?fpr=2ie3s).
 
-Then restart n8n.
+## Usage
 
-## Configure credentials (Apify)
+Add the node **Apify LinkedIn Profile Enrichment** to your workflow, then:
 
-This node supports two authentication methods:
+- Set **Authentication** to **Apify API key**
+- Add at least one LinkedIn URLs
+- Execute the node
 
-- **API Key**: Create an Apify token in your Apify account and paste it into n8n credentials.
-- **OAuth2**: Use the Apify OAuth2 credential in n8n (if your n8n instance supports it).
+The node runs the Actor on Apify, then returns the results as n8n output items.
 
-In n8n:
+### Input format
 
-1. Create credentials:
-   - **Apify API** (API token), or
-   - **Apify OAuth2 API**
-2. In the node, set **Authentication** to the credential type you configured.
+The node expects a list of URLs like : `https://www.linkedin.com/in/williamhgates`
+It also works with companies URLs like : `https://www.linkedin.com/company/tesla-motors`
 
-## Use in n8n (quick start)
+### Output (what to expect)
 
-1. Add the node **Apify LinkedIn Profile Enrichment** to your workflow.
-2. In **🔎 Linkedin URLs : Person 🫂 or Company 🏛️**, add one or more items:
-   - **url**: LinkedIn profile or company URL
-   - (optional) include an **id** in your data source (CSV) to match results back to your database (the Actor supports passing through an external id).
-3. Execute the node.
+The Actor can return **person** and **company** rows. Fields vary by row type, but commonly include:
 
-### Example input
+- **Person**: `full_name`, `first_name`, `last_name`, `headline`, `country`, `city`, `follower_count`, `experience`, `education`, …
+- **Company**: `name`, `industry`, `followers`, `founded`, `size`, …
 
-Use either a person or company URL:
+More information about the output [here](https://apify.com/anchor/linkedin-profile-enrichment).
+
+### A simple demo workflow (copy/paste into n8n)
+
 
 ```json
 {
-  "startUrls": [
-    { "url": "https://www.linkedin.com/in/williamhgates" },
-    { "url": "https://www.linkedin.com/company/tesla-motors" }
-  ]
+  "name": "Demo workflow for LinkedIn Profile Enrichment",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ba404bef-296c-4bfa-ab48-e65e591b0fe5",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "startUrls": {
+          "items": [
+            {
+              "url": "https://www.linkedin.com/in/williamhgates/"
+            }
+          ]
+        }
+      },
+      "type": "CUSTOM.apifyLinkedinProfileEnrichment",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "5a30781d-3213-4a3a-80a5-6ed2a3fa4a9d",
+      "name": "Apify LinkedIn Profile Enrichment",
+      "credentials": {
+        "apifyApi": {
+          "id": "QEjys0HbkRgQcAYY",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.twenty.com",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "e73a386f-913b-439b-a7f4-5bc819157e3a",
+      "name": "Save to my CRM"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Apify LinkedIn Profile Enrichment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify LinkedIn Profile Enrichment": {
+      "main": [
+        [
+          {
+            "node": "Save to my CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "f0f06bed-eb41-4724-9ef7-17211b4351f2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "89f981c253a7e977b721328c650eb67d6403ef867ee577cd9362b9454ab501f5"
+  },
+  "id": "FFziht_wZ8dMBuaLbWetI",
+  "tags": []
 }
 ```
 
-### Example output (shape)
+## Resources
 
-The actor can return **person** and **company** results; fields differ depending on URL type. Expect keys like:
+- n8n community nodes installation: `https://docs.n8n.io/integrations/community-nodes/installation/`
+- LinkedIn Profile Scraper documentation: `https://apify.com/anchor/linkedin-profile-enrichment`
 
-- **Person**: `full_name`, `headline`, `country`, `city`, `follower_count`, `experiences`, `education`, …
-- **Company**: `name`, `industry`, `website`, `follower_count`, `company_size`, …
 
-## Notes, limits, and troubleshooting
 
-- **Pricing / limits are enforced by the Actor** and your Apify plan. For example, the free plan may cap how many URLs you can process per run.
+## Troubleshooting
+
 - **Runs are executed on Apify**; if a run fails, check the run logs in your Apify console for details.
-- If you see “No valid credentials found…”, make sure:
+- **“No valid credentials found…”**, make sure:
   - You created the matching credential in n8n, and
   - The node’s **Authentication** option matches the credential type you configured.
-
-## Links
-
-- Actor page: `https://apify.com/anchor/linkedin-profile-enrichment`
-- Apify ↔︎ n8n integration docs: `https://docs.apify.com/platform/integrations/n8n`
 
 ## License
 
