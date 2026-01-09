@@ -15,7 +15,7 @@ It enriches **LinkedIn person and company URLs** into structured JSON (headline,
 
 Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation (there are 3 ways)
 
-![how to install](./docs/linkedin_howtoinstall.jpg)
+![how to install](https://raw.githubusercontent.com/guillim/apify-npm-linkedin-profiles-enrichment/refs/heads/main/docs/linkedin_howtoinstall.jpg)
 
 If you choose command line method :
 
@@ -27,8 +27,8 @@ npm install n8n-nodes-linkedin-profile-enrichment
 
 - **Apify API key** : paste your Apify API token from your Apify account settings.
 
-![How to get your Apify API token](./docs/linkedin_credentiel-apify-app.png)
-![How to paste your Apify API token in n8n](./docs/linkedin_credential-apify-n8n.png)
+![How to get your Apify API token](https://raw.githubusercontent.com/guillim/apify-npm-linkedin-profiles-enrichment/refs/heads/main/docs/linkedin_credentiel-apify-app.png)
+![How to paste your Apify API token in n8n](https://raw.githubusercontent.com/guillim/apify-npm-linkedin-profiles-enrichment/refs/heads/main/docs/linkedin_credential-apify-n8n.png)
 
 If you don’t have an Apify account yet, create an account first by clicking [here](https://console.apify.com/sign-up?fpr=2ie3s), then create a token in your [Apify account settings](https://console.apify.com/settings/integrations?fpr=2ie3s).
 
@@ -58,11 +58,11 @@ The Actor can return **person** and **company** rows. Fields vary by row type, b
 More information about the output [here](https://apify.com/anchor/linkedin-profile-enrichment).
 
 **Example output:**
-![example output](./docs/linkedin_example-run-node.png)
+![example output](https://raw.githubusercontent.com/guillim/apify-npm-linkedin-profiles-enrichment/refs/heads/main/docs/linkedin_example-run-node.png)
 
 ### A simple demo workflow (copy/paste into n8n)
 
-![demo overview](./docs/linkedin_workflow-demo-overview.png)
+![demo overview](https://raw.githubusercontent.com/guillim/apify-npm-linkedin-profiles-enrichment/refs/heads/main/docs/linkedin_workflow-demo-overview.png)
 
 ```json
 {
