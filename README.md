@@ -1,13 +1,10 @@
 ## n8n-nodes-linkedin-profile-enrichment
 
-This is an n8n community node. It lets you run the Apify Actor **“LinkedIn Profile Scraper for cheap lead enrichment ✅”** (Actor: `anchor/linkedin-profile-enrichment`) in your n8n workflows.
+This is an n8n community node. It lets you run the Apify Actor **“LinkedIn Profile Scraper for cheap lead enrichment ✅”** in your n8n workflows.
 
-It enriches **LinkedIn person and company URLs** into structured JSON (headline, followers, experience, company details, etc.) — without needing LinkedIn cookies.
+It enriches **LinkedIn person and company URLs** into structured JSON (headline, followers, experience, company details, etc.) without needing LinkedIn cookies.
 
-## Links
-
-- Actor: [LinkedIn Profile Scraper for cheap lead enrichment ✅](https://apify.com/anchor/linkedin-profile-enrichment)
-
+## Table of Contents
 
 - [Installation](#installation)
 - [Credentials](#credentials)
@@ -16,18 +13,22 @@ It enriches **LinkedIn person and company URLs** into structured JSON (headline,
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation (there are 3 ways)
 
-This package name in npm is:
+![how to install](./docs/linkedin_howtoinstall.jpg)
+
+If you choose command line method :
 
 ```bash
-n8n-nodes-linkedin-profile-enrichment
+npm install n8n-nodes-linkedin-profile-enrichment
 ```
 
 ## Credentials
 
 - **Apify API key** : paste your Apify API token from your Apify account settings.
 
+![How to get your Apify API token](./docs/linkedin_credentiel-apify-app.png)
+![How to paste your Apify API token in n8n](./docs/linkedin_credential-apify-n8n.png)
 
 If you don’t have an Apify account yet, create an account first by clicking [here](https://console.apify.com/sign-up?fpr=2ie3s), then create a token in your [Apify account settings](https://console.apify.com/settings/integrations?fpr=2ie3s).
 
@@ -43,8 +44,9 @@ The node runs the Actor on Apify, then returns the results as n8n output items.
 
 ### Input format
 
-The node expects a list of URLs like : `https://www.linkedin.com/in/williamhgates`
-It also works with companies URLs like : `https://www.linkedin.com/company/tesla-motors`
+The node expects a list of URLs like : `https://www.linkedin.com/in/williamhgates`  
+
+It also works with companies : `https://www.linkedin.com/company/tesla-motors`
 
 ### Output (what to expect)
 
@@ -55,8 +57,12 @@ The Actor can return **person** and **company** rows. Fields vary by row type, b
 
 More information about the output [here](https://apify.com/anchor/linkedin-profile-enrichment).
 
+**Example output:**
+![example output](./docs/linkedin_example-run-node.png)
+
 ### A simple demo workflow (copy/paste into n8n)
 
+![demo overview](./docs/linkedin_workflow-demo-overview.png)
 
 ```json
 {
